@@ -1,6 +1,7 @@
 from data_loader import load_chnsenticrop, preprocess_dataset
 from naive_bayes import NaiveBayesClassifier
 from sklearn.metrics import accuracy_score  # 用于评语
+from collections import Counter
 
 
 def main():
@@ -8,6 +9,8 @@ def main():
     train_ds, test_ds = load_chnsenticrop()
     train_texts, train_labels = preprocess_dataset(train_ds)
     test_texts, test_labels = preprocess_dataset(test_ds)
+    print("训练集标签分布：", Counter(train_labels))
+    print("测试集标签分布：", Counter(test_labels))
 
     # 2. 训练朴素贝叶斯分类器
     nb = NaiveBayesClassifier()
